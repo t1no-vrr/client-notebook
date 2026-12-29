@@ -4,6 +4,8 @@
 
 **Спробувати:** https://t1no-vrr.github.io/client-notebook/
 
+**English version:** https://t1no-vrr.github.io/client-notebook/en/
+
 ![Екрани застосунку](docs/screens.png)
 
 ## Що вміє
@@ -21,6 +23,6 @@
 Нагадувань немає. Якщо видалити застосунок або дані сайту, записи зникнуть, тому зберігайте копію.
 
 ## Для розробника
-HTML, CSS і JavaScript без бібліотек. Тести: `npm test`.
+HTML, CSS і JavaScript без бібліотек. Тести: `npm test`. Папку `en/` збирає `python3 tools/build-en.py`, вручну її не змінюйте.
 
 Демонстраційний проєкт, зроблений з AI-інструментами для написання коду.
