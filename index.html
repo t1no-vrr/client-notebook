@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Блокнот записів</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Записи клієнтів у телефоні. Працює без інтернету.">
+<meta name="theme-color" content="#f4f8fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101a2b" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Записи">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/180.png">
+<link rel="icon" href="icons/192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="view" tabindex="-1"></main>
+<button id="add" class="add" type="button">Записати клієнта</button>
+<nav id="tabs" aria-label="Розділи">
+  <button type="button" data-tab="day">День</button>
+  <button type="button" data-tab="week">Тиждень</button>
+  <button type="button" data-tab="clients">Клієнти</button>
+  <button type="button" data-tab="backup">Копія</button>
+</nav>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<dialog id="form" aria-labelledby="form-title">
+  <form novalidate>
+    <header><button type="button" class="link" data-close>Закрити</button><h2 id="form-title">Новий запис</h2><button type="submit" class="link strong">Зберегти</button></header>
+    <div class="fields">
+      <p id="error" class="error" role="alert" hidden></p>
+      <label>Клієнт<input name="client" autocomplete="off" autocapitalize="words" enterkeyhint="next"></label>
+      <div id="client-hints" class="chips"></div>
+      <label>Телефон<input name="phone" type="tel" autocomplete="off" placeholder="Необов’язково"></label>
+      <label>Процедура<input name="service" autocomplete="off" autocapitalize="sentences"></label>
+      <div id="service-hints" class="chips"></div>
+      <div class="pair"><label>Дата<input name="date" type="date"></label><label>Час<input name="time" type="time" step="300"></label></div>
+      <div class="pair"><label>Тривалість<select name="dur"></select></label><label>Ціна, грн<input name="price" inputmode="decimal" autocomplete="off" placeholder="0"></label></div>
+      <p id="clash" class="clash" role="status" hidden></p>
+      <label>Нотатка<textarea name="note" rows="2"></textarea></label>
+      <div id="existing" hidden>
+        <p class="legend">Записати знову на той самий час</p>
+        <div class="chips"><button type="button" data-repeat="14">Через 2 тижні</button><button type="button" data-repeat="21">Через 3 тижні</button><button type="button" data-repeat="28">Через 4 тижні</button></div>
+        <button type="button" id="delete" class="danger">Видалити запис</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="client" aria-labelledby="client-title">
+  <header><button type="button" class="link" data-close>Закрити</button><h2 id="client-title"></h2><span></span></header>
+  <div class="fields" id="client-body"></div>
+</dialog>
+<input id="file" type="file" accept=".json,application/json" hidden>
+<script type="module" src="app.js"></script>
+</body>
+</html>
